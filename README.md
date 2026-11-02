@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/assets/banner.svg" alt="readme-kit: READMEs that look like your app." width="100%">
+  <img src=".github/assets/hero.webp" alt="readme-kit: READMEs that look like your app." width="100%">
 </p>
 
 <p align="center">
@@ -140,6 +140,7 @@ Screenshots: `node shoot.mjs node_modules/playwright-core jobs.json` (uses your 
 | `themes.mjs` | Banner themes (fonts embedded) and the loader for your own |
 | `agents.mjs` | Writes `AGENTS.md` / `docs/AI_GUIDE.md` and `llms.txt` from your guide notes |
 | `shoot.mjs` | Takes screenshots with Playwright, including design-board frames and signed-in screens |
+| `film.mjs` | Renders an HTML page frame by frame into a smooth looping README video |
 | `mock-supabase.mjs` | A pretend backend so signed-in screens render with demo data |
 | `serve.mjs` | Local preview that renders READMEs like GitHub and checks every diagram |
 | `scan-secrets.mjs` · `redact-lines.mjs` | Find leaked keys without ever printing them |

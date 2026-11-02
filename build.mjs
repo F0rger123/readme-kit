@@ -281,7 +281,7 @@ for (const repo of names) {
   // Themes that draw a separate dark-mode banner set "darkBanner": true in repos.json
   const bannerTag = c.darkBanner
     ? `<picture>\n    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">\n    <img src=".github/assets/banner.svg" alt="${alt}" width="100%">\n  </picture>`
-    : `<img src=".github/assets/banner.svg" alt="${alt}" width="100%">`;
+    : `<img src="${c.heroFile || ".github/assets/banner.svg"}" alt="${alt}" width="100%">`;
   const header = `<p align="center">\n  ${bannerTag}\n</p>\n\n${badges(repo, c, isPrivate, stack)}`;
   const div = `<p align="center"><img src=".github/assets/divider.svg" width="100%" alt=""></p>`;
   const footer = `${div}\n\n<p align="center">\n  <sub>Built by <a href="https://github.com/${OWNER}"><b>@${OWNER}</b></a> · ${c.license === "proprietary" ? "Proprietary" : "MIT licensed"}</sub>\n</p>`;
