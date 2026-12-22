@@ -8,6 +8,12 @@
   <img src="https://img.shields.io/github/last-commit/F0rger123/readme-kit?style=for-the-badge&color=3fb950" alt="Last commit">
   <img src="https://img.shields.io/github/repo-size/F0rger123/readme-kit?style=for-the-badge&color=3fb950" alt="Repo size">
 </p>
+
+<p align="center">
+  <a href="https://github.com/F0rger123/readme-kit/stargazers"><img src="https://img.shields.io/github/stars/F0rger123/readme-kit?style=flat-square&labelColor=0d1117&color=3fb950&logo=github&logoColor=white" alt="GitHub stars"></a><br>
+  <sub>⭐ If your README looks better for it, a star helps others find it.</sub>
+</p>
+
 <p align="center">
   <img src="https://img.shields.io/badge/Node.js-0d1117?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js">
   <img src="https://img.shields.io/badge/JavaScript-0d1117?style=flat-square&logo=javascript&logoColor=white" alt="JavaScript">
