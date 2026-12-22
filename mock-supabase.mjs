@@ -33,11 +33,15 @@ http.createServer((req, res) => {
     const key = (m[1] ? "rpc:" : "") + m[2];
     let rows = fx[key] ?? (m[1] ? null : []);
     if (!m[1] && Array.isArray(rows)) {
-      // Honour simple `col=eq.value` filters, so lookups like "my employee row" find one row.
-      // Rows without that column are kept, so fixtures can stay loose.
+      // Honour simple `col=eq|neq|gt|gte|lt|lte.value` filters, so lookups like "my employee row" find one row
+      // and date ranges (today, this week) only show matching rows. Rows without that column are kept,
+      // so fixtures can stay loose.
+      const ops = { eq: (a, b) => a === b, neq: (a, b) => a !== b, gt: (a, b) => a > b, gte: (a, b) => a >= b, lt: (a, b) => a < b, lte: (a, b) => a <= b };
       for (const [col, v] of url.searchParams) {
-        if (!v.startsWith("eq.")) continue;
-        rows = rows.filter((r) => !(col in r) || String(r[col]) === v.slice(3));
+        if (v === "is.null" || v === "not.is.null") { rows = rows.filter((r) => !(col in r) || (r[col] === null) === (v === "is.null")); continue; }
+        const op = v.match(/^(eq|neq|gt|gte|lt|lte)[.](.*)$/);
+        if (!op || ["select", "order", "limit", "offset", "or", "and"].includes(col)) continue;
+        rows = rows.filter((r) => !(col in r) || (r[col] !== null && ops[op[1]](String(r[col]), op[2])));
       }
       const limit = Number(url.searchParams.get("limit"));
       if (limit) rows = rows.slice(0, limit);
